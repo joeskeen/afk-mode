@@ -210,7 +210,3 @@ error rather than leaving the MCP request silently stuck.
 See `docs/adr/0001-zulip-fallback-only.md` for the voice/Zulip behavior
 decision and `docs/operations.md` for configuration, smoke testing, and
 recovering a response after an MCP client timeout.
-
-## Remaining work
-
-- Validate any additional MCP clients on their deployment network.
