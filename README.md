@@ -131,11 +131,10 @@ following in baresip on Android:
 
 | Field      | Value                                       |
 |------------|---------------------------------------------|
-| SIP URI    | `sip:<BARSIP_EXTENSION>@<ASTERISK_HOST>:5060` |
-| Domain/Out | `<ASTERISK_HOST>:5060;transport=udp`          |
+| SIP URI    | `sip:<BARSIP_EXTENSION>@<ASTERISK_HOST>:5060;transport=udp` |
 | Username   | `1001`                                      |
 | Password   | (reveal locally with `varlock reveal BARSIP_PASSWORD`) |
-| Reg. interval | 120–300 seconds                          |
+| Register ? | yes                          |
 
 On Android, set the app's battery use to **Unrestricted** so Doze doesn't stop
 the SIP registration.
