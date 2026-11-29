@@ -37,11 +37,13 @@ passed a live end-to-end test.
 
 - **Project files:** Git and a checkout of this repository. Run the commands
   below from the repository root.
-- **Service host:** A Linux machine with [Docker Engine and Compose v2](https://docs.docker.com/engine/install/)
-  and the [Varlock CLI](https://varlock.dev/getting-started/installation/)
-  installed. This Compose setup uses host networking for SIP/RTP; Python and
-  Asterisk are included in the built containers and do not need to be installed
-  separately on the host.
+- **Service host:** A Linux machine with [Docker Engine and Compose v2](https://docs.docker.com/engine/install/).
+  This Compose setup uses host networking for SIP/RTP; Python and Asterisk are
+  included in the built containers and do not need to be installed separately
+  on the host.
+- **Varlock CLI:** Install Varlock on the service host before running the
+  commands below. The host CLI loads your local values and passes them to
+  Compose. Follow the [Varlock installation guide](https://varlock.dev/getting-started/installation/).
 - **Phone:** A phone with a SIP client that can register with Asterisk and use
   one of its configured audio codecs (Opus, G.711, or GSM). It must be able to
   reach the Asterisk address configured for the service. The setup example below
