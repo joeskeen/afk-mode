@@ -92,10 +92,20 @@ Authorization: Bearer <AFK_MODE_BRIDGE_TOKEN>
 ```
 
 The server reads `BRIDGE_TOKEN`; set the same value as
-`AFK_MODE_BRIDGE_TOKEN` in each client’s local Varlock values. The MCP tools are
-`ask_human`, `submit_human_request`, and `check_human_response`. Use them only
-after the user explicitly requests an asynchronous human response, and keep
-each request to one concise question.
+`AFK_MODE_BRIDGE_TOKEN` in each client’s local Varlock values. The process
+running your coding harness must inherit `AFK_MODE_BRIDGE_TOKEN` so its MCP
+server can use the credential. For example, launch the harness through Varlock
+with the token in an encrypted or prompt-backed entry in a local shared values
+file:
+
+```sh
+varlock run --path ~/.env.shared -- YOUR_HARNESS_COMMAND
+```
+
+This keeps the token out of plaintext config files and command-line arguments.
+The MCP tools are `ask_human`, `submit_human_request`, and
+`check_human_response`. Use them only after the user explicitly requests an
+asynchronous human response, and keep each request to one concise question.
 
 When requests may come from concurrent workstreams, pass a short,
 non-sensitive `context_label` (for example, the workspace name). The bridge
