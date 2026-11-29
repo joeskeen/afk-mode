@@ -42,8 +42,11 @@ passed a live end-to-end test.
   included in the built containers and do not need to be installed separately
   on the host.
 - **Varlock CLI:** Install Varlock on the service host before running the
-  commands below. The host CLI loads your local values and passes them to
-  Compose. Follow the [Varlock installation guide](https://varlock.dev/getting-started/installation/).
+  commands below. Varlock manages the project's settings and secrets: it checks
+  the configuration and supplies protected local values to Compose at runtime,
+  so secrets don't need to be stored in tracked files or command-line
+  arguments.
+  Follow the [Varlock installation guide](https://varlock.dev/getting-started/installation/).
 - **Phone:** A phone with a SIP client that can register with Asterisk and use
   one of its configured audio codecs (Opus, G.711, or GSM). It must be able to
   reach the Asterisk address configured for the service. The setup example below
@@ -56,9 +59,10 @@ passed a live end-to-end test.
   headers. It must be able to reach the bridge address configured for the
   service.
 - **For Zulip fallback:** A reachable Zulip server and a Generic Bot account
-  with access to the configured stream. Without these, phone calls can still
-  work, but low-urgency and unanswered-call fallback messages cannot be
-  delivered.
+  with access to the configured stream. Zulip is the team-chat service used to
+  deliver typed questions and receive replies when a request is low urgency or
+  a phone call goes unanswered. Without it, phone calls can still work, but
+  fallback messages cannot be delivered.
 - **First build and use:** Internet access from the service host to download
   container images and packages. The first voice request also downloads the
   configured speech models if they are not already present.
