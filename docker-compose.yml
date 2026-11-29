@@ -1,0 +1,67 @@
+name: afk-mode
+
+services:
+  asterisk:
+    build:
+      context: ./asterisk
+    image: afk-mode/asterisk:dev
+    container_name: afk-mode-asterisk
+    network_mode: host
+    environment:
+      ASTERISK_BIND: ${ASTERISK_BIND}
+      ASTERISK_RTP_RANGE: ${ASTERISK_RTP_RANGE}
+      BARSIP_EXTENSION: ${BARSIP_EXTENSION}
+      BARSIP_PASSWORD: ${BARSIP_PASSWORD}
+      ASTERISK_AMI_SECRET: ${ASTERISK_AMI_SECRET}
+    volumes:
+      - shared_audio:/shared_audio
+    restart: unless-stopped
+
+  bridge:
+    build:
+      context: ./bridge
+    image: afk-mode/bridge:dev
+    container_name: afk-mode-bridge
+    network_mode: host
+    working_dir: /app
+    environment:
+      BRIDGE_BIND_HOST: ${BRIDGE_BIND_HOST}
+      BRIDGE_BIND_PORT: ${BRIDGE_BIND_PORT}
+      BRIDGE_TOKEN: ${BRIDGE_TOKEN}
+      ASTERISK_AMI_HOST: ${ASTERISK_AMI_HOST}
+      ASTERISK_AMI_PORT: ${ASTERISK_AMI_PORT}
+      ASTERISK_AMI_USER: ${ASTERISK_AMI_USER}
+      ASTERISK_AMI_SECRET: ${ASTERISK_AMI_SECRET}
+      ASTERISK_DIAL_TARGET: ${ASTERISK_DIAL_TARGET}
+      ASTERISK_CONTEXT: ${ASTERISK_CONTEXT}
+      ASTERISK_CALLER_ID_NAME: ${ASTERISK_CALLER_ID_NAME}
+      ASTERISK_CALLER_ID_NUMBER: ${ASTERISK_CALLER_ID_NUMBER}
+      ASTERISK_RING_TIMEOUT_SECONDS: ${ASTERISK_RING_TIMEOUT_SECONDS}
+      HUMAN_NAME: ${HUMAN_NAME}
+      SHARED_AUDIO_DIR: ${SHARED_AUDIO_DIR}
+      SQLITE_PATH: ${SQLITE_PATH}
+      TTS_VOICE_MODEL: ${TTS_VOICE_MODEL}
+      STT_MODEL: ${STT_MODEL}
+      BRIDGE_DEBUG_KEEP_AUDIO: ${BRIDGE_DEBUG_KEEP_AUDIO}
+      ZULIP_SITE: ${ZULIP_SITE}
+      ZULIP_BOT_EMAIL: ${ZULIP_BOT_EMAIL:-}
+      ZULIP_BOT_API_KEY: ${ZULIP_BOT_API_KEY:-}
+      ZULIP_STREAM: ${ZULIP_STREAM}
+    entrypoint:
+      - varlock
+      - run
+      - --
+      - python
+      - -m
+      - afk_mode_bridge
+    volumes:
+      - shared_audio:/shared_audio
+      - bridge-data:/var/lib/bridge
+      - ./common/:/common/:ro
+    depends_on:
+      - asterisk
+    restart: unless-stopped
+
+volumes:
+  shared_audio:
+  bridge-data:

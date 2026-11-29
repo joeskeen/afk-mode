@@ -1,0 +1,36 @@
+# Secrets / runtime
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Audio (recordings)
+shared_audio/
+_shared_audio/
+*.wav
+
+# Asterisk runtime artefacts
+asterisk/var/
+asterisk/log/
+
+# Zulip runtime
+zulip/data/
+zulip/postgres-data/
+zulip/redis-data/
+zulip/rabbitmq-data/
+zulip/memcached-data/
+
+# Misc
+.vscode/
+.idea/
+*.swp
+.DS_Store

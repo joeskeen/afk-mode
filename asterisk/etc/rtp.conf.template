@@ -1,0 +1,4 @@
+; Restrict media ports to a small range for host firewall configuration.
+[general]
+rtpstart=${ASTERISK_RTP_START}
+rtpend=${ASTERISK_RTP_END}

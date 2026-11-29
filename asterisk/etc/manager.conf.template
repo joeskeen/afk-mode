@@ -1,0 +1,20 @@
+; =================================================================
+; afk-mode bridge — manager.conf
+; AMI is exposed on the host loopback only; the bridge container
+; reaches it via network_mode: host.
+; =================================================================
+
+[general]
+enabled = yes
+port = 5038
+bindaddr = 127.0.0.1
+webenabled = no
+
+; Default ACL: deny from everywhere.
+[bridge]
+secret = ${ASTERISK_AMI_SECRET}
+deny = 0.0.0.0/0
+permit = 127.0.0.1/32
+; AMI R + W classes:
+read = system,call,originate,verbose,command
+write = originate,call,system,command

@@ -1,0 +1,46 @@
+; =================================================================
+; pjsip.conf.source — substituted at container startup
+; Variables: ASTERISK_BIND, BARSIP_EXTENSION, BARSIP_PASSWORD
+; =================================================================
+
+[global]
+type=global
+disable_multi_domain=yes
+
+[system]
+type=system
+
+[transport-udp]
+type=transport
+protocol=udp
+bind=${ASTERISK_BIND}
+external_signaling_address=${ASTERISK_BIND}
+external_media_address=${ASTERISK_BIND}
+
+[${BARSIP_EXTENSION}]
+type=endpoint
+context=agent-outcall
+allow=opus,ulaw,alaw,gsm
+aors=${BARSIP_EXTENSION}
+auth=${BARSIP_EXTENSION}-auth
+callerid="Agent Bridge" <${BARSIP_EXTENSION}>
+direct_media=no
+rtp_symmetric=yes
+ice_support=no
+use_avpf=no
+inband_progress=yes
+language=en
+
+[${BARSIP_EXTENSION}-auth]
+type=auth
+auth_type=userpass
+username=${BARSIP_EXTENSION}
+password=${BARSIP_PASSWORD}
+
+[${BARSIP_EXTENSION}]
+type=aor
+max_contacts=1
+remove_existing=yes
+qualify_frequency=30
+qualify_timeout=5
+default_expiration=120
