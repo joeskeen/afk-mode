@@ -30,9 +30,6 @@ flowchart TD
     J -->|Conversation continues, if needed| A
 ```
 
-**Status:** Both the phone call and Zulip reply paths are implemented and have
-passed a live end-to-end test.
-
 ## Prerequisites
 
 - **Project files:** Git and a checkout of this repository. Run the commands
